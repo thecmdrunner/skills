@@ -1,0 +1,98 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<style>
+*{box-sizing:border-box;min-width:0}
+.lv{margin:0 0 14px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:9px 12px;background:var(--secondary);border-bottom:1px solid var(--border)}
+.hd b{font-size:14px}
+.hd span{font-size:12px;color:var(--muted-foreground)}
+.hd .hard{margin-left:auto;font-size:11px;font-weight:600;padding:1px 8px;border-radius:99px}
+.soft{background:var(--warning-surface);color:var(--warning)}
+.enf{background:color-mix(in srgb,var(--success) 15%,transparent);color:var(--success)}
+.d{font:12.5px/1.5 var(--font-mono);background:var(--code-background)}
+.r{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;padding:3px 12px;align-items:baseline}
+.r i{font-style:normal;font-weight:700;text-align:center}
+.r em{font:11px var(--font-sans);font-style:normal;color:var(--muted-foreground);white-space:nowrap}
+.m{background:color-mix(in srgb,var(--destructive) 11%,transparent)}
+.m i,.m s{color:var(--destructive)}
+.m s{text-decoration:none}
+.p{background:color-mix(in srgb,var(--success) 11%,transparent)}
+.p i{color:var(--success)}
+.c{color:var(--muted-foreground);padding:5px 12px 2px;font-family:var(--font-sans);font-size:11.5px}
+@media(max-width:520px){.r{grid-template-columns:16px minmax(0,1fr)}.r em{grid-column:2}}
+</style>
+
+<div class="lv">
+  <div class="hd"><b>1 · Skill instructions</b><span>markdown the agent reads</span><span class="hard soft">steers, not enforced</span></div>
+  <div class="d">
+    <div class="c">campaign-generation skill</div>
+    <div class="r m"><i>−</i><s>make creatives first, check if it can be published later</s><em></em></div>
+    <div class="r p"><i>+</i><span>check it can be published first, then creatives</span><em>creatives</em></div>
+    <div class="r p"><i>+</i><span>ask which ad account; if denied, name it</span><em>access</em></div>
+    <div class="r p"><i>+</i><span>recommend enhancements per ad</span><em>enhancements</em></div>
+    <div class="r m"><i>−</i><s>no Purchase support, so post the ad directly via Composio with an image link</s><em></em></div>
+    <div class="r p"><i>+</i><span>save an Idea and publish it, so the file is uploaded</span><em>image upload</em></div>
+    <div class="c">generate-ad skill</div>
+    <div class="r p"><i>+</i><span>compare each output with the source images and each placement</span><em>creatives</em></div>
+    <div class="c">Meta connector README</div>
+    <div class="r m"><i>−</i><s>suggest interests from memory</s><em></em></div>
+    <div class="r p"><i>+</i><span>search Meta, validate, suggest only valid IDs</span><em>targeting</em></div>
+    <div class="r p"><i>+</i><span>recipe for a daily spend and limit readout (uses Routines)</span><em>spend limit</em></div>
+  </div>
+</div>
+
+<div class="lv">
+  <div class="hd"><b>2 · Tool schema</b><span>create_campaign_idea, what the agent can save</span><span class="hard enf">enforced</span></div>
+  <div class="d">
+    <div class="r m"><i>−</i><s>objective: traffic | engagement | awareness</s><em></em></div>
+    <div class="r p"><i>+</i><span>objective: … | sales (website purchase) + datasetId</span><em>purchase</em></div>
+    <div class="r m"><i>−</i><s>adSet (exactly 1)</s><em></em></div>
+    <div class="r p"><i>+</i><span>adSet + additionalAdSets[] + ads[].adSetIndex</span><em>purchase</em></div>
+    <div class="r p"><i>+</i><span>spendCap, schedule</span><em>spend limit</em></div>
+    <div class="r p"><i>+</i><span>enhancementRecommendations: string[]</span><em>enhancements</em></div>
+    <div class="r p"><i>+</i><span>on save: ask Meta for min cap, min budget, dataset owner, future start</span><em>spend limit</em></div>
+    <div class="r p"><i>+</i><span>marks Idea accountBound (chat-approved)</span><em>safety</em></div>
+  </div>
+</div>
+
+<div class="lv">
+  <div class="hd"><b>3 · Server publish workflow</b><span>creates objects in Meta, verifies by reading them back</span><span class="hard enf">enforced</span></div>
+  <div class="d">
+    <div class="r m"><i>−</i><s>campaign: no total limit</s><em></em></div>
+    <div class="r p"><i>+</i><span>campaign: OUTCOME_SALES + spend_cap, read back before "success"</span><em>spend limit</em></div>
+    <div class="r m"><i>−</i><s>1 ad set</s><em></em></div>
+    <div class="r p"><i>+</i><span>N ad sets: OFFSITE_CONVERSIONS + pixel + PURCHASE</span><em>purchase</em></div>
+    <div class="r p"><i>+</i><span>add an ad to an existing Purchase ad set</span><em>purchase</em></div>
+    <div class="r m"><i>−</i><s>trusts what the wizard sends</s><em></em></div>
+    <div class="r p"><i>+</i><span>takes account, cap, dates, ad sets from the saved Idea</span><em>safety</em></div>
+    <div class="r p"><i>+</i><span>Idea edited mid-publish → CONFLICT</span><em>safety</em></div>
+    <div class="r m"><i>−</i><s>dates already passed → fail</s><em></em></div>
+    <div class="r p"><i>+</i><span>dates already passed → finish paused + PostHog event</span><em>safety</em></div>
+  </div>
+</div>
+
+<div class="lv">
+  <div class="hd"><b>4 · Infra</b><span>proxy, auth, scheduler</span><span class="hard enf">enforced</span></div>
+  <div class="d">
+    <div class="c">sandbox proxy allowlist</div>
+    <div class="r m"><i>−</i><s>saved_audiences, targetingsearch, … → 403</s><em></em></div>
+    <div class="r p"><i>+</i><span>4 Meta read endpoints allowed</span><em>targeting · access</em></div>
+    <div class="c">chat auth</div>
+    <div class="r m"><i>−</i><s>uses whichever workspace is active in the browser</s><em></em></div>
+    <div class="r p"><i>+</i><span>token for the chat's own workspace; server rejects mismatches</span><em>side fix</em></div>
+    <div class="c">routines (QStash)</div>
+    <div class="r m"><i>−</i><s>a redelivery could run a routine twice</s><em></em></div>
+    <div class="r p"><i>+</i><span>acknowledge first, de-duplicate</span><em>side fix</em></div>
+  </div>
+</div>
+
+<div class="lv">
+  <div class="hd"><b>5 · UI</b><span>publish wizard, Idea view</span><span class="hard enf">enforced</span></div>
+  <div class="d">
+    <div class="r m"><i>−</i><s>1 ad set, everything editable</s><em></em></div>
+    <div class="r p"><i>+</i><span>multiple ad sets, cap, schedule; chat-approved fields locked</span><em>purchase</em></div>
+    <div class="r p"><i>+</i><span>Idea view shows targeting, placements, enhancement advice</span><em>enhancements</em></div>
+    <div class="r m"><i>−</i><s>routines Create button hidden for admins</s><em></em></div>
+    <div class="r p"><i>+</i><span>Create button back</span><em>side fix</em></div>
+  </div>
+</div>
+</body></html>

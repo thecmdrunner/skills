@@ -1,0 +1,110 @@
+{
+  "title": "How the layers ran during the calculator build",
+  "unit": "min",
+  "tick": 5,
+  "lanes": [
+    { "id": "you", "label": "You" },
+    { "id": "main", "label": "Main session", "sub": "Fable 5.2" },
+    { "id": "orch", "label": "Orchestrator", "sub": "Fable 5.2, one turn" },
+    { "id": "workers", "label": "Workers", "sub": "DeepSeek V4.1 Flash", "rows": 4 }
+  ],
+  "beats": [
+    {
+      "caption": "You ask the main session for a build.",
+      "view": { "from": -1, "to": 7, "lanes": ["you", "main", "orch"] },
+      "add": [
+        { "id": "ask", "kind": "event", "lane": "you", "at": 0.3, "label": "asks for the build" },
+        { "kind": "arrow", "from": "you", "to": "main", "at": 0.3, "delay": 0.3 },
+        { "id": "brief", "kind": "bar", "lane": "main", "from": 0.3, "to": 1.0, "delay": 0.6 }
+      ]
+    },
+    {
+      "caption": "It briefs one orchestrator.",
+      "set": { "brief": { "to": 2.6, "label": "briefs the orchestrator", "labelAt": "after" } },
+      "add": [
+        { "kind": "arrow", "from": "main", "to": "orch", "at": 1.1, "delay": 0.4 },
+        { "id": "contract", "kind": "bar", "lane": "orch", "from": 1.1, "to": 1.8, "label": "writes the contract and briefs", "delay": 0.6 }
+      ]
+    },
+    {
+      "caption": "The orchestrator writes a contract and four briefs.",
+      "view": { "from": -1, "to": 11, "lanes": ["main", "orch", "workers"] },
+      "set": { "contract": { "to": 6.2 } }
+    },
+    {
+      "caption": "Four builders start, one file each.",
+      "add": [
+        { "kind": "arrow", "from": "orch", "to": "workers", "at": 5.0, "label": "4 builders" },
+        { "id": "w1", "kind": "bar", "lane": "workers", "row": 0, "from": 5.0, "to": 8.9, "tone": "work", "mono": true, "label": "engine.js", "delay": 0.3 },
+        { "id": "w2", "kind": "bar", "lane": "workers", "row": 1, "from": 5.5, "to": 10.0, "tone": "work", "mono": true, "label": "app.js", "delay": 0.4 },
+        { "id": "w3", "kind": "bar", "lane": "workers", "row": 2, "from": 5.9, "to": 7.2, "tone": "work", "mono": true, "label": "index.html", "labelAt": "after", "delay": 0.5 },
+        { "id": "w4", "kind": "bar", "lane": "workers", "row": 3, "from": 6.4, "to": 8.3, "tone": "work", "mono": true, "label": "styles.css", "labelAt": "after", "delay": 0.6 }
+      ]
+    },
+    {
+      "caption": "It waits with its turn held open. The main session hears nothing.",
+      "view": { "from": 3, "to": 13 },
+      "add": [
+        { "id": "wait1", "kind": "bar", "lane": "orch", "from": 6.2, "to": 10.0, "tone": "wait", "label": "waiting, turn stays open" },
+        { "kind": "span", "lane": "main", "from": 3, "to": 10, "label": "nothing arrives from the build", "delay": 0.3 }
+      ]
+    },
+    {
+      "caption": "Results go back to the orchestrator and stop there.",
+      "add": [
+        { "kind": "arrow", "from": "workers", "to": "orch", "at": 10.0, "label": "results stop here", "labelSide": "left", "tone": "muted" }
+      ]
+    },
+    {
+      "caption": "Four reviewers start while it runs its own checks.",
+      "view": { "from": 4, "to": 16 },
+      "add": [
+        { "id": "checks", "kind": "bar", "lane": "orch", "from": 10.0, "to": 11.6, "label": "runs its checks" },
+        { "kind": "arrow", "from": "orch", "to": "workers", "at": 10.3, "label": "4 reviewers", "delay": 0.2 },
+        { "kind": "bar", "lane": "workers", "row": 0, "from": 10.3, "to": 14.4, "tone": "outline", "mono": true, "label": "engine.js", "delay": 0.3 },
+        { "kind": "bar", "lane": "workers", "row": 1, "from": 10.4, "to": 13.1, "tone": "outline", "mono": true, "label": "app.js", "delay": 0.4 },
+        { "kind": "bar", "lane": "workers", "row": 2, "from": 10.5, "to": 11.9, "tone": "outline", "mono": true, "label": "index.html", "delay": 0.5 },
+        { "kind": "bar", "lane": "workers", "row": 3, "from": 10.6, "to": 12.4, "tone": "outline", "mono": true, "label": "styles.css", "delay": 0.6 }
+      ]
+    },
+    {
+      "caption": "Meanwhile you can still talk to the main session.",
+      "view": { "from": 5, "to": 18, "lanes": ["you", "main", "orch", "workers"] },
+      "add": [
+        { "id": "wait2", "kind": "bar", "lane": "orch", "from": 11.6, "to": 16.6, "tone": "wait", "label": "waiting, turn stays open" },
+        { "kind": "event", "lane": "you", "at": 11.9, "label": "asks something else", "delay": 0.3 },
+        { "kind": "arrow", "from": "you", "to": "main", "at": 11.9, "delay": 0.45 },
+        { "kind": "bar", "lane": "main", "from": 11.9, "to": 14.4, "delay": 0.6 },
+        { "kind": "arrow", "from": "main", "to": "you", "at": 14.4, "delay": 0.8 },
+        { "kind": "event", "lane": "you", "at": 14.4, "label": "gets an answer", "delay": 0.8 }
+      ]
+    },
+    {
+      "caption": "Reviews come back clean. One fix goes out.",
+      "view": { "from": 9, "to": 20, "lanes": ["main", "orch", "workers"] },
+      "add": [
+        { "kind": "bar", "lane": "workers", "row": 3, "from": 16.7, "to": 17.1, "tone": "work", "label": "1 fix", "labelAt": "after", "delay": 0.3 },
+        { "kind": "bar", "lane": "orch", "from": 16.6, "to": 17.4, "delay": 0.2 }
+      ]
+    },
+    {
+      "caption": "The turn ends once: the final report is the only wake-up.",
+      "view": { "from": 9, "to": 21, "lanes": ["you", "main", "orch"] },
+      "add": [
+        { "kind": "arrow", "from": "orch", "to": "main", "at": 17.6, "tone": "accent", "label": "final report: the only wake-up", "labelSide": "left" }
+      ]
+    },
+    {
+      "caption": "The main session checks the work and answers you.",
+      "add": [
+        { "kind": "bar", "lane": "main", "from": 17.6, "to": 19.4 },
+        { "kind": "arrow", "from": "main", "to": "you", "at": 19.4, "delay": 0.5 },
+        { "kind": "event", "lane": "you", "at": 19.4, "label": "gets the result", "delay": 0.5 }
+      ]
+    },
+    {
+      "caption": "20 minutes, 8 workers, 1 wake-up.",
+      "view": "all"
+    }
+  ]
+}

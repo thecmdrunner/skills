@@ -1,0 +1,17 @@
+# skills
+
+Agent skills I wrote and use daily. Works with Claude Code, Codex, Cursor and anything else [skills](https://skills.sh) supports.
+
+```bash
+npx skills add thecmdrunner/skills          # pick some
+npx skills add thecmdrunner/skills -g -y    # all of them, user-level
+```
+
+| Skill | What it does |
+| --- | --- |
+| `agent-prose-audit` | Turns a repo's agent-facing docs into lints, types and tests, then keeps only the prose that wins a blinded ablation eval |
+| `cleanup-machine` | Frees disk on a dev machine: caches, node_modules, build output, stale worktrees, finished branches. Repos under `$DEV_ROOT` (default `~/Developer`) |
+| `de-slop` | Cuts a code change down to fewer lines doing the same work, in the codebase's own idiom |
+| `explain-proposed-levels` | Lays out fixes for open items by how invasive each change is, from prompt tweak to server change |
+| `layer-diff` | Explains a PR as a semantic diff grouped by layer, with old and new behaviour lines |
+| `swimlane-explainer` | Renders an animated swimlane timeline (mp4) of how a run went: one lane per actor, bars from real timings |
