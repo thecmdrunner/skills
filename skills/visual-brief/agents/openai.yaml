@@ -1,0 +1,5 @@
+interface:
+  display_name: "Visual Brief"
+  short_description: "Close-to-reality UI visuals ordered for fast owner decisions"
+policy:
+  allow_implicit_invocation: false

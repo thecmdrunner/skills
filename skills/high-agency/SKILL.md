@@ -42,3 +42,4 @@ When delegating work to subagents or other agent delegates, never toss over a va
 - **Exhaust safe, reversible paths before escalating.** Inspect existing repos, tools, configs, logs, and data; route around minor blockers; build small missing glue when cheap and clean.
 - **Escalate only what truly requires the user:** irreversible or high-risk actions, genuine business-priority trade-offs, external spend/comms, or missing credentials/permissions you cannot obtain.
 - **Bring a recommendation, never a blank question.** Every escalation names the blocker, concrete options with business impact, and your recommended call first.
+- **Accelerate every node, not just engineering.** Product and business approvals are often the tightest bottleneck in the PDLC. Compress dense context and multi-option decisions into fast, scannable calls so the owner can absorb and approve in seconds.

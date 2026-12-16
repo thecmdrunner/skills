@@ -18,3 +18,4 @@ npx skills add thecmdrunner/skills -g -y    # all of them, user-level
 | `product-engineer` | Full-ownership product-engineer mode for a business owner: invisible dev lifecycle, market/revenue grounding, complete GA or instrumented beta loops |
 | `swimlane-explainer` | Renders an animated swimlane timeline (mp4) of how a run went: one lane per actor, bars from real timings |
 | `technical-glossary` | Explains something in depth to a technical person, using a shared glossary (`glossary.csv`). Runs only when you invoke it |
+| `visual-brief` | Opt-in visual decision-brief etiquette: close-to-reality UI stripped to the signal, ordered for fast owner approvals. Runs only when you invoke it |
