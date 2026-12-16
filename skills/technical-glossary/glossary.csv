@@ -1,0 +1,95 @@
+term,definition,category
+80/20 (Pareto),Most results come from few causes,Thinking and decisions
+A/B test,Randomly assigning users to two versions to compare results,Signals and testing
+Acceptance criteria,Conditions a feature must meet to count as done,Product
+Accessibility (a11y),Usable by people with disabilities,Design and UX
+Aha moment,When the user first gets the value,Product
+Backward compatible,New version still works with old clients and data,Engineering
+Baseline,Reference point for comparison,Signals and testing
+Bikeshedding,Over-debating trivia,Engineering
+Blast radius,How much breaks if this goes wrong,Engineering
+Blocker,Thing stopping progress,Work talk
+Bottleneck,Slowest part limiting the whole,Engineering
+Breaking change,Change that can make existing integrations stop working,Engineering
+Canary release,Shipping to a small group first,Shipping and incidents
+Chesterton's fence,Know why something exists before removing it,Thinking and decisions
+Cognitive load,Mental effort required to understand and use an interface,Design and UX
+Context window,How much text a model can consider at once,Data and AI
+Definition of done,Team's shared checklist for calling work finished,Work talk
+Dogfooding,Using your own product,Engineering
+Dry run,Rehearsal that makes no real changes,Signals and testing
+Edge case,Unusual input or situation at the limits,Signals and testing
+Empty state,What a screen shows before the user has any data,Design and UX
+Error state,What the user sees and can do when something fails,Design and UX
+Escape hatch,Way around an opinionated default when it doesn't fit,Engineering
+Eval,Structured test scoring how well an AI system performs,Data and AI
+Fail fast,Stop at the first error instead of carrying on,Engineering
+False alarm,Everyday term for a false positive,Signals and testing
+False negative,"Real, but missed",Signals and testing
+False positive,"Flagged, but not real",Signals and testing
+Feature flag,Switch to turn a feature on or off without a deploy,Shipping and incidents
+First principles,"Reasoning from base facts, not analogy or convention",Thinking and decisions
+Flaky test,Test that sometimes fails despite no relevant changes,Signals and testing
+Footgun,Feature that makes it easy to hurt yourself,Engineering
+Friction,Anything slowing the user down,Product
+Funnel,Sequence of steps users take toward a goal,Product
+Graceful degradation,Partly works instead of failing fully,Engineering
+Ground truth,Verified correct answers used to judge results,Data and AI
+Guardrail metric,Must not get worse while you improve another,Product
+Hallucination,"Model output that sounds confident, but is made up",Data and AI
+Happy path,Flow where everything goes right,Signals and testing
+Hotfix,Urgent fix for a problem in production,Shipping and incidents
+Idempotent,Repeating it has the same effect as doing it once,Engineering
+Jank,Visible stutter in animation or scrolling,Engineering
+JTBD (jobs to be done),"What the user ""hires"" the product for",Product
+Kill switch,Way to disable a feature instantly,Shipping and incidents
+Layout shift,Content jumping around as the page loads,Design and UX
+Leaky abstraction,Abstraction where the hidden detail shows through,Engineering
+Loading state,What the screen shows while waiting for data,Design and UX
+Local maximum,"Best nearby option, not best overall",Thinking and decisions
+Low-hanging fruit,Easy wins,Work talk
+Microcopy,"Small interface text like labels, hints and error messages",Design and UX
+MVP,Smallest version that tests the idea,Product
+Nit,"Minor, non-blocking criticism",Work talk
+Non-goal,Something explicitly out of scope,Work talk
+North star metric,The one number that best captures value,Product
+One-way / two-way door,Irreversible vs reversible decision,Thinking and decisions
+Optimistic UI,"Show the result immediately, confirm with the server after",Design and UX
+Over-engineering,Building more complexity than the problem needs,Engineering
+Paper cut,Small annoyance that adds up across the product,Product
+Perceived performance,"How fast it feels, regardless of measured speed",Design and UX
+Postmortem,Review after an incident,Shipping and incidents
+Pre-mortem,Imagining the project failed and working backward to explain why,Thinking and decisions
+Premature optimization,Improving something before knowing it matters,Thinking and decisions
+Progressive disclosure,Show advanced options only when needed,Design and UX
+Quality bar,Standard work must meet before it ships,Product
+Rabbit hole,Engrossing tangent that eats time,Work talk
+Race condition,Outcome depends on timing,Engineering
+RCA (root cause analysis),"Tracing a problem back to its underlying cause, with evidence",Shipping and incidents
+Red herring,Misleading clue,Signals and testing
+Regression,"Something that worked, now broken",Engineering
+Repro,Reliable steps to trigger a bug,Signals and testing
+Rollback,Return to the previous version,Shipping and incidents
+Root cause,"Underlying reason, not the symptom",Shipping and incidents
+Sanity check,Quick test that a result is plausible,Signals and testing
+Scope creep,The project quietly growing,Product
+Second-order effects,Consequences of the consequences,Thinking and decisions
+Sensible defaults,Pre-filled choices that are right for most users,Design and UX
+Signal-to-noise ratio,How much useful info there is relative to irrelevant clutter,Signals and testing
+Single point of failure,One part whose failure takes everything down,Engineering
+Smoke test,Quick check that the basics work,Signals and testing
+Source of truth,The authoritative place for some data,Engineering
+Spike,Short investigation to resolve a technical unknown,Work talk
+Stopgap,Temporary fix,Shipping and incidents
+Table stakes,"Minimum expected, not a differentiator",Product
+Tech debt,Shortcuts that cost you later,Engineering
+Time to value,How long before a user gets the benefit,Product
+Timebox,Fixed time limit on a task,Work talk
+Trade-off,Gaining one thing by giving up another,Thinking and decisions
+Triage,Sort incoming issues by urgency and impact,Shipping and incidents
+User delight,Pleasant surprise that makes a product feel better than expected,Design and UX
+Vanity metric,"Looks good, informs nothing",Product
+XY problem,Asking about your attempted fix instead of the real problem,Thinking and decisions
+YAGNI,"""You aren't gonna need it"": don't build it until needed",Engineering
+Yak shaving,Chain of side tasks before the real one,Engineering
+Zero-knowledge proof,Proving something is true without revealing the underlying information,Engineering

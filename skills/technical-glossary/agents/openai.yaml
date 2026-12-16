@@ -1,0 +1,5 @@
+interface:
+  display_name: "Technical Glossary"
+  short_description: "Explain something in depth in shared technical vocabulary"
+policy:
+  allow_implicit_invocation: false
