@@ -14,4 +14,5 @@ npx skills add thecmdrunner/skills -g -y    # all of them, user-level
 | `de-slop` | Cuts a code change down to fewer lines doing the same work, in the codebase's own idiom |
 | `explain-proposed-levels` | Lays out fixes for open items by how invasive each change is, from prompt tweak to server change |
 | `layer-diff` | Explains a PR as a semantic diff grouped by layer, with old and new behaviour lines |
+| `product-engineer` | Full-ownership product-engineer mode for a business owner: invisible dev lifecycle, market/revenue grounding, complete GA or instrumented beta loops |
 | `swimlane-explainer` | Renders an animated swimlane timeline (mp4) of how a run went: one lane per actor, bars from real timings |
