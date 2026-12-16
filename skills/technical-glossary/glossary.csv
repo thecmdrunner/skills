@@ -38,6 +38,7 @@ Ground truth,Verified correct answers used to judge results,Data and AI
 Guardrail metric,Must not get worse while you improve another,Product
 Hallucination,"Model output that sounds confident, but is made up",Data and AI
 Happy path,Flow where everything goes right,Signals and testing
+Hill climb,Iterating in small steps and keeping only what improves a metric,Thinking and decisions
 Hotfix,Urgent fix for a problem in production,Shipping and incidents
 Idempotent,Repeating it has the same effect as doing it once,Engineering
 Jank,Visible stutter in animation or scrolling,Engineering
