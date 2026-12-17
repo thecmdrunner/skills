@@ -10,6 +10,7 @@ npx skills add thecmdrunner/skills -g -y    # all of them, user-level
 | Skill | What it does |
 | --- | --- |
 | `agent-prose-audit` | Turns a repo's agent-facing docs into lints, types and tests, then keeps only the prose that wins a blinded ablation eval |
+| `clean-slate` | Zero-baggage operating mode when there are no customers, clients, or legacy liabilities: skip backwards/forwards compat scaffolding, multi-step migrations, and rollout theater |
 | `cleanup-machine` | Frees disk on a dev machine: caches, node_modules, build output, stale worktrees, finished branches. Repos under `$DEV_ROOT` (default `~/Developer`) |
 | `de-slop` | Cuts a code change down to fewer lines doing the same work, in the codebase's own idiom |
 | `explain-proposed-levels` | Lays out fixes for open items by how invasive each change is, from prompt tweak to server change |
