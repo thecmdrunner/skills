@@ -35,6 +35,7 @@ Footgun,Feature that makes it easy to hurt yourself,Engineering
 Friction,Anything slowing the user down,Product
 Funnel,Sequence of steps users take toward a goal,Product
 Graceful degradation,Partly works instead of failing fully,Engineering
+Greenfield,Brand-new project built from scratch with no existing system,Engineering
 Ground truth,Verified correct answers used to judge results,Data and AI
 Guardrail metric,Must not get worse while you improve another,Product
 Hallucination,"Model output that sounds confident, but is made up",Data and AI
