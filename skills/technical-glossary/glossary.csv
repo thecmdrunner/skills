@@ -13,6 +13,7 @@ Bottleneck,Slowest part limiting the whole,Engineering
 Breaking change,Change that can make existing integrations stop working,Engineering
 Canary release,Shipping to a small group first,Shipping and incidents
 Chesterton's fence,Know why something exists before removing it,Thinking and decisions
+Clean slate,Starting fresh with no legacy constraints or compatibility baggage,Engineering
 Cognitive load,Mental effort required to understand and use an interface,Design and UX
 Context window,How much text a model can consider at once,Data and AI
 Definition of done,Team's shared checklist for calling work finished,Work talk
