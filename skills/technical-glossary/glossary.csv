@@ -4,6 +4,7 @@ A/B test,Randomly assigning users to two versions to compare results,Signals and
 Acceptance criteria,Conditions a feature must meet to count as done,Product
 Accessibility (a11y),Usable by people with disabilities,Design and UX
 Aha moment,When the user first gets the value,Product
+Analysis paralysis,Overthinking options until you stall instead of acting,Thinking and decisions
 Backward compatible,New version still works with old clients and data,Engineering
 Baseline,Reference point for comparison,Signals and testing
 Bikeshedding,Over-debating trivia,Engineering
@@ -12,6 +13,7 @@ Blocker,Thing stopping progress,Work talk
 Bottleneck,Slowest part limiting the whole,Engineering
 Breaking change,Change that can make existing integrations stop working,Engineering
 Canary release,Shipping to a small group first,Shipping and incidents
+Cargo culting,Copying a practice or pattern without understanding why it works,Thinking and decisions
 Chesterton's fence,Know why something exists before removing it,Thinking and decisions
 Clean slate,Starting fresh with no legacy constraints or compatibility baggage,Engineering
 Cognitive load,Mental effort required to understand and use an interface,Design and UX
@@ -34,6 +36,8 @@ Flaky test,Test that sometimes fails despite no relevant changes,Signals and tes
 Footgun,Feature that makes it easy to hurt yourself,Engineering
 Friction,Anything slowing the user down,Product
 Funnel,Sequence of steps users take toward a goal,Product
+Gold plating,Adding unrequested polish or features past the point of real value,Product
+Goodhart's law,"When a measure becomes a target, it stops being a good measure",Thinking and decisions
 Graceful degradation,Partly works instead of failing fully,Engineering
 Greenfield,Brand-new project built from scratch with no existing system,Engineering
 Ground truth,Verified correct answers used to judge results,Data and AI
@@ -53,6 +57,7 @@ Local maximum,"Best nearby option, not best overall",Thinking and decisions
 Low-hanging fruit,Easy wins,Work talk
 Microcopy,"Small interface text like labels, hints and error messages",Design and UX
 MVP,Smallest version that tests the idea,Product
+NIH (Not Invented Here),Rejecting proven external solutions or standards to build your own,Engineering
 Nit,"Minor, non-blocking criticism",Work talk
 Non-goal,Something explicitly out of scope,Work talk
 North star metric,The one number that best captures value,Product
@@ -63,6 +68,7 @@ Paper cut,Small annoyance that adds up across the product,Product
 Perceived performance,"How fast it feels, regardless of measured speed",Design and UX
 Postmortem,Review after an incident,Shipping and incidents
 Pre-mortem,Imagining the project failed and working backward to explain why,Thinking and decisions
+Premature abstraction,Abstracting before enough real cases show the right boundary,Engineering
 Premature optimization,Improving something before knowing it matters,Thinking and decisions
 Progressive disclosure,Show advanced options only when needed,Design and UX
 Quality bar,Standard work must meet before it ships,Product
@@ -84,7 +90,9 @@ Smoke test,Quick check that the basics work,Signals and testing
 Source of truth,The authoritative place for some data,Engineering
 Spike,Short investigation to resolve a technical unknown,Work talk
 Stopgap,Temporary fix,Shipping and incidents
+Sunk cost fallacy,Sticking with a bad path because of effort already spent,Thinking and decisions
 Table stakes,"Minimum expected, not a differentiator",Product
+Tarpit,Approach that looks promising but traps you in endless grind for little payoff,Thinking and decisions
 Tech debt,Shortcuts that cost you later,Engineering
 Time to value,How long before a user gets the benefit,Product
 Timebox,Fixed time limit on a task,Work talk
