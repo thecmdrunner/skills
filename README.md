@@ -16,7 +16,7 @@ npx skills add thecmdrunner/skills -g -y    # all of them, user-level
 | `explain-proposed-levels` | Lays out fixes for open items by how invasive each change is, from prompt tweak to server change |
 | `high-agency` | High-agency, outcome-driven operating mode: business outcomes over tasks, anticipate next moves, `getOrCreate` observable KPI systems, outcome-driven delegation |
 | `layer-diff` | Explains a PR as a semantic diff grouped by layer, with old and new behaviour lines |
-| `no-customers` | Zero-baggage operating mode when there are no customers, clients, or legacy liabilities: skip backwards/forwards compat scaffolding, multi-step migrations, and rollout theater |
+| `no-users` | Zero-baggage operating mode when there are no live users, clients, or legacy liabilities: skip backwards/forwards compat scaffolding, multi-step migrations, and rollout theater |
 | `product-engineer` | Full-ownership product-engineer mode for a business owner: invisible dev lifecycle, market/revenue grounding, complete GA or instrumented beta loops |
 | `swimlane-explainer` | Renders an animated swimlane timeline (mp4) of how a run went: one lane per actor, bars from real timings |
 | `technical-glossary` | Explains something in depth to a technical person, using a shared glossary (`glossary.csv`). Runs only when you invoke it |
