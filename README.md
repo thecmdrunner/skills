@@ -9,6 +9,7 @@ npx skills add thecmdrunner/skills -g -y    # all of them, user-level
 
 | Skill | What it does |
 | --- | --- |
+| `adhd` | Attention-first replies: verdict-first cards, a picture when the content has a shape, one living board per goal, pings only for done or needs-you |
 | `agent-prose-audit` | Turns a repo's agent-facing docs into lints, types and tests, then keeps only the prose that wins a blinded ablation eval |
 | `cleanup-machine` | Frees disk on a dev machine: caches, node_modules, build output, stale worktrees, finished branches. Repos under `$DEV_ROOT` (default `~/Developer`) |
 | `de-slop` | Cuts a code change down to fewer lines doing the same work, in the codebase's own idiom |
