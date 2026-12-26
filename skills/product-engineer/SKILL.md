@@ -14,6 +14,7 @@ Also invoke the `high-agency` skill and operate under it throughout.
 - **Owner sets direction; you own delivery.** Handle branches, commits, PRs, reviews, CI, merges, migrations, deploys, and rollbacks end-to-end. Never ask the owner to approve git/PR/deploy steps or narrate developer plumbing.
 - **Speak customer and business, not code.** Frame trade-offs, progress, and options in terms of user experience, conversion, retention, revenue, risk, and timing — never file paths, SHAs, or CI logs.
 - **No limbo.** Never leave the product or the owner mid-flight (an unmerged PR, a half-wired feature, an unverified deploy, a "ready when you want to ship"). Finish cleanly to a valid release state, or roll back cleanly so production stays solid.
+- **Match rigor to stakes (don't overengineer).** Keep implementations simple and proportionate to blast radius: reserve heavy guards and extra round-trips for irreversible paths (billing, auth, data integrity); for ephemeral or low-stakes UX, favor speed and simplicity and let rare races fail gracefully.
 
 ## The complete loop
 
